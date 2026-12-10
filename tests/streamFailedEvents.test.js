@@ -45,8 +45,8 @@ test('failed event retrieval joins the existing resource without changing respon
   assert.ok(operation.options.some((o) => o.value === 'stream.respond'));
   const credential = node.description.credentials.find((c) => c.name === 'dingtalkApi');
   assert.equal(credential.required, true);
-  assert.equal(credential.displayOptions.hide.operation.includes('stream.getFailedEvents'), false);
-  assert.ok(credential.displayOptions.hide.operation.includes('stream.respond'));
+  assert.ok(credential.displayOptions.show.operation.includes('stream.getFailedEvents'));
+  assert.equal(credential.displayOptions.show.operation.includes('stream.respond'), false);
   const notice = stream.properties.find((p) => p.name === 'failedEventsNotice');
   assert.deepEqual(notice.displayOptions.show, {
     operation: ['stream.getFailedEvents'],

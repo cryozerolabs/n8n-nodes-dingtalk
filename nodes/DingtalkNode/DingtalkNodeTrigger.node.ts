@@ -34,7 +34,7 @@ export class DingtalkNodeTrigger implements INodeType {
   description: INodeTypeDescription = {
     displayName: 'Dingtalk Node Trigger',
     name: 'dingtalkNodeTrigger',
-    icon: 'file:icon.svg',
+    icon: { light: 'file:icon.svg', dark: 'file:icon.dark.svg' },
     group: ['trigger'],
     version: 1,
     description: 'Dingtalk Node Trigger',

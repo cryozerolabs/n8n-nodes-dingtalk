@@ -21,14 +21,6 @@ export class DingtalkApi implements ICredentialType {
 
   properties: INodeProperties[] = [
     {
-      displayName: '组织ID (Corp ID)',
-      name: 'corpId',
-      type: 'string',
-      required: false,
-      default: '',
-      description: '仅在“获取当前应用的 Access Token”操作中作为附加信息返回，不参与鉴权',
-    },
-    {
       displayName: '应用ID (Client ID)',
       name: 'clientId',
       type: 'string',
