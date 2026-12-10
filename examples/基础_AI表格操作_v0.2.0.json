@@ -369,20 +369,6 @@
     },
     {
       "parameters": {
-        "resource": "auth",
-        "operation": "auth.token.get"
-      },
-      "type": "@cryozerolabs/n8n-nodes-dingtalk.dingtalkNode",
-      "typeVersion": 1,
-      "position": [
-        528,
-        240
-      ],
-      "id": "b5f8997d-558e-4424-8c27-5a6baba93b87",
-      "name": "应用授权 获取当前应用的 Access Token"
-    },
-    {
-      "parameters": {
         "resource": "notable",
         "operation": "notable.field.getAll",
         "baseId": {
@@ -659,11 +645,6 @@
             "index": 0
           },
           {
-            "node": "应用授权 获取当前应用的 Access Token",
-            "type": "main",
-            "index": 0
-          },
-          {
             "node": "AI表格 解析URL",
             "type": "main",
             "index": 0
@@ -767,11 +748,6 @@
       ]
     },
     "AI表格 获取数据表": {
-      "main": [
-        []
-      ]
-    },
-    "应用授权 获取当前应用的 Access Token": {
       "main": [
         []
       ]

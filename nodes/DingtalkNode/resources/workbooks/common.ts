@@ -87,7 +87,7 @@ export function sheetProps(displayOptions: IDisplayOptions): INodeProperties[] {
           type: 'string',
         },
       ],
-      description: '工作表ID或名称，可调用[获取所有工作表]获取id或name参数值。',
+      description: '工作表 ID 或名称，可通过「获取所有工作表」查询。',
       displayOptions,
     },
   ];

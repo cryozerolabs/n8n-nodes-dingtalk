@@ -11,7 +11,6 @@ import {
 import type { ResourceBundle } from '../shared/resource';
 import type { OperationDef } from '../shared/operation';
 import apiBundle from './resources/api';
-import authBundle from './resources/auth';
 import departmentBundle from './resources/department';
 import docBundle from './resources/doc';
 import notableBundle from './resources/notable';
@@ -25,7 +24,6 @@ import workbooksBundle from './resources/workbooks';
 // 静态导入所有资源包
 const bundles: ResourceBundle[] = [
   apiBundle,
-  authBundle,
   departmentBundle,
   docBundle,
   notableBundle,
@@ -96,7 +94,7 @@ export class DingtalkNode implements INodeType {
   description: INodeTypeDescription = {
     displayName: 'Dingtalk Node',
     name: 'dingtalkNode',
-    icon: 'file:icon.svg',
+    icon: { light: 'file:icon.svg', dark: 'file:icon.dark.svg' },
     group: ['transform'],
     version: 1,
     // 副标题: 显示 “资源 · 操作短名”
@@ -111,8 +109,79 @@ export class DingtalkNode implements INodeType {
         name: 'dingtalkApi',
         required: true,
         displayOptions: {
-          hide: {
-            operation: ['robot.send', 'notable.parseUrl', 'stream.respond'],
+          show: {
+            // 显式列出需要应用凭据的操作，供 n8n 静态校验两套凭据互斥。
+            operation: [
+              'api.request',
+              'department.create',
+              'department.delete',
+              'department.get',
+              'department.list',
+              'department.listParentIds',
+              'department.listSubIds',
+              'department.search',
+              'department.update',
+              'doc.resource.getUploadInfo',
+              'doc.resource.upload',
+              'notable.field.create',
+              'notable.field.delete',
+              'notable.field.getAll',
+              'notable.field.update',
+              'notable.record.delete',
+              'notable.record.get',
+              'notable.record.getAll',
+              'notable.record.insert',
+              'notable.record.update',
+              'notable.sheet.create',
+              'notable.sheet.delete',
+              'notable.sheet.get',
+              'notable.sheet.getAll',
+              'notable.sheet.update',
+              'robot.ding.recall',
+              'robot.ding.send',
+              'robot.group.send',
+              'robot.media.upload',
+              'robot.messageFile.download',
+              'robot.oto.batchSend',
+              'stream.getFailedEvents',
+              'todo.task.create',
+              'todo.task.delete',
+              'todo.task.get',
+              'todo.task.getBySourceId',
+              'todo.task.list',
+              'todo.task.update',
+              'todo.task.updateExecutorStatus',
+              'user.get',
+              'user.getByMobile',
+              'user.listDepartmentUserDetails',
+              'user.listDepartmentUserIds',
+              'user.listDepartmentUsers',
+              'user.listLeaveRecords',
+              'user.listParentDepartmentIds',
+              'user.search',
+              'workbooks.columns.delete',
+              'workbooks.columns.insertBefore',
+              'workbooks.columns.visibility',
+              'workbooks.range.update',
+              'workbooks.ranges.append',
+              'workbooks.ranges.clear',
+              'workbooks.ranges.clearData',
+              'workbooks.ranges.get',
+              'workbooks.rows.delete',
+              'workbooks.rows.insertBefore',
+              'workbooks.rows.visibility',
+              'workbooks.shees.get',
+              'workbooks.sheets.create',
+              'workbooks.sheets.delete',
+              'workbooks.sheets.getAll',
+              'workflow.processes.instanceIds',
+              'workflow.processes.instances',
+              'workflow.processes.instances.download',
+              'workflow.processes.instances.spacesInfos',
+              'workflow.processes.instancesComments',
+              'workflow.processes.instancesUpdate',
+              'workflow.processes.templates.userVisibilities',
+            ],
           },
         },
       },
@@ -130,6 +199,12 @@ export class DingtalkNode implements INodeType {
   };
 
   async execute(this: IExecuteFunctions) {
+    if (this.getNodeParameter('resource', 0, '') === 'auth') {
+      throw new NodeOperationError(this.getNode(), '“获取当前应用的 Access Token”操作已移除', {
+        description: '请改用“自定义 API 请求 → 发送请求”，并选择原来的 Dingtalk API 凭据。',
+      });
+    }
+
     const items = this.getInputData();
     const results: INodeExecutionData[] = [];
 

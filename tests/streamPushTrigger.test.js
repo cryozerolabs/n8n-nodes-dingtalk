@@ -749,7 +749,7 @@ test('response operation follows resource registration and is placed before late
   const credential = new DingtalkNode().description.credentials.find(
     (c) => c.name === 'dingtalkApi',
   );
-  assert.ok(credential.displayOptions.hide.operation.includes('stream.respond'));
+  assert.equal(credential.displayOptions.show.operation.includes('stream.respond'), false);
   const example = require('../examples/基础_Stream事件响应.json');
   const trigger = example.nodes.find((node) => node.type.endsWith('.dingtalkNodeTrigger'));
   const response = example.nodes.find((node) => node.parameters.operation === 'stream.respond');

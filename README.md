@@ -25,10 +25,6 @@
 
 ## ✨ 支持的功能
 
-### 🤖 身份验证 (Auth)
-
-- **获取访问令牌** - 自动获取和刷新 access_token
-
 ### 🌐 自定义 API 请求 (API)
 
 - **发送请求** - 调用尚未封装的钉钉 JSON API，支持新版、旧版 API 以及 Query、Headers 和 JSON Body，并自动刷新失效的 access_token
@@ -172,7 +168,6 @@
 
 在 n8n 中创建 **钉钉 API** 凭据：
 
-- **Corp ID**: 钉钉组织 ID，仅在“获取当前应用的 Access Token”操作中作为附加信息返回，不参与鉴权
 - **Client ID**: 你的钉钉应用 ClientId
 - **Client Secret**: 你的钉钉应用 ClientSecret
 - **操作人 unionId（可选）**: 如果已经拿到常用操作人的 unionId，可在此填写，节点会默认复用，可以通过 用户管理 查询用户详情 节点获取后回写到凭证中；也可留空，后续在节点中按需覆盖；
@@ -251,15 +246,14 @@
 
 ### 示例内容
 
-- **基础-AI表格操作** (`基础-AI表格操作.json`) - 完整演示：
+- **基础-AI表格操作** ([基础_AI表格操作_v0.2.0.json](examples/基础_AI表格操作_v0.2.0.json)) - 完整演示：
   - 用户信息获取（获取 unionId）
   - AI 表格 URL 解析
   - 数据表完整 CRUD 操作
   - 记录完整 CRUD 操作
-  - 访问令牌获取
 - **机器人发送群聊消息** ([基础_机器人发送群聊消息_v0.11.0.json](examples/基础_机器人发送群聊消息_v0.11.0.json)) - 演示文本、Markdown、ActionCard，以及文件上传后发送到群聊
 - **部门管理** ([基础_部门管理_v0.12.0.json](examples/基础_部门管理_v0.12.0.json)) - 演示部门查询、创建、表单与 JSON 更新、删除及结果汇总
-- **更多示例正在开发中** - 用户管理、身份验证、扩展功能等
+- **更多示例正在开发中** - 用户管理、扩展功能等
 
 ### 导入工作流
 
@@ -295,6 +289,10 @@
 - [功能请求](https://github.com/cryozerolabs/n8n-nodes-dingtalk/discussions)
 
 ## 📋 版本历史
+
+### v0.13.0
+
+- 移除了“获取当前应用的 Access Token”（`auth.token.get`）。旧工作流若用它的输出调用钉钉 API，请改用 **自定义 API 请求 → 发送请求**，并选择原来的 **Dingtalk API** 凭据。
 
 ### v0.12.0
 
